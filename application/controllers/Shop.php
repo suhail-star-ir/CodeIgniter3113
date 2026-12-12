@@ -22,4 +22,9 @@ class Shop extends CI_Controller {
 	{
 		$this->template->load('shop');
 	}
+
+	public function show()
+	{
+		$this->template->load('shopview');
+	}
 }

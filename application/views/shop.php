@@ -100,7 +100,7 @@
 		<p>نمایش 1 - 8 از 25</p>
 		<div class="view d-flex">
 		<a href="shop.html"><i class="fa fa-th-large" aria-hidden="true"></i></a>
-		<a href="shop-list.html"><i class="fa fa-bars" aria-hidden="true"></i></a>
+		<a href="<?php echo site_url("Shop/show"); ?>"><i class="fa fa-bars" aria-hidden="true"></i></a>
 		</div>
 		</div>
 		<!-- Sorting -->
@@ -149,7 +149,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>
@@ -186,7 +186,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>
@@ -223,7 +223,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>
@@ -260,7 +260,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>
@@ -297,7 +297,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>
@@ -334,7 +334,7 @@
 		<div class="product-meta-data">
 		<div class="line"></div>
 		<p class="product-price">180000 تومان</p>
-		<a href="single-product.html">
+		<a href="<?php echo site_url("Shop/show"); ?>">
 		<h6>صندلی مدرن</h6>
 		</a>
 		</div>

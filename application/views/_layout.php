@@ -103,8 +103,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 						<li><a href="<?php echo site_url('About'); ?>">درباره ما</a></li>
 						<li><a href="<?php echo site_url('Faqs'); ?>">سوالات متداول</a></li>
 						<li><a href="<?php echo site_url('Contact'); ?>">تماس با ما</a></li>
-						<li><a href="cart.html">سبد خرید</a></li>
-						<li><a href="checkout.html">تسویه حساب</a></li>
+						<li><a href="<?php echo site_url("Shop/cart"); ?>">سبد خرید</a></li>
+						<li><a href="<?php echo site_url("Shop/checkout"); ?>">تسویه حساب</a></li>
 					</ul>
 				</nav>
 				<!-- Button Group -->
@@ -114,7 +114,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 				</div>
 				<!-- Cart Menu -->
 				<div class="cart-fav-search mb-100">
-					<a href="cart.html" class="cart-nav">
+					<a href="<?php echo site_url("Shop/cart"); ?>" class="cart-nav">
 						<img src="<?php echo site_url('assets/img/core-img/'); ?>cart.png" alt="">
 						 سبد خرید <span>(0)</span>
 					</a>

@@ -27,4 +27,14 @@ class Shop extends CI_Controller {
 	{
 		$this->template->load('shopview');
 	}
+
+	public function cart()
+	{
+		$this->template->load('cart');
+	}
+
+	public function checkout()
+	{
+		$this->template->load('checkout');
+	}
 }

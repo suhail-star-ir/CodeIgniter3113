@@ -123,11 +123,21 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 				</div>
 				<!-- Social Button -->
 				<div class="social-info d-flex justify-content-between">
-					<a href="#" target="_blank"><i class="fa fa-pinterest" aria-hidden="true"></i></a>
-					<a href="#" target="_blank"><i class="fa fa-instagram" aria-hidden="true"></i></a>
-					<a href="#" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a>
-					<a href="#" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a>
-					<a href="#" target="_blank"><i class="fa fa-telegram" aria-hidden="true"></i></a>
+					<a href="#" target="_blank">
+						<i class="fa fa-pinterest" aria-hidden="true"></i>
+					</a>
+					<a href="#" target="_blank">
+						<i class="fa fa-instagram" aria-hidden="true"></i>
+					</a>
+					<a href="#" target="_blank">
+						<i class="fa fa-facebook" aria-hidden="true"></i>
+					</a>
+					<a href="#" target="_blank">
+						<i class="fa fa-twitter" aria-hidden="true"></i>
+					</a>
+					<a href="#" target="_blank">
+						<i class="fa fa-telegram" aria-hidden="true"></i>
+					</a>
 				</div>
 			</header>
 			<!-- Header Area End -->

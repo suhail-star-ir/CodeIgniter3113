@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Blog extends CI_Controller {
+class Signin extends CI_Controller {
 
 	/**
 	 * Index Page for this controller.
@@ -20,11 +20,17 @@ class Blog extends CI_Controller {
 	 */
 	public function index()
 	{
-		$this->template->load('blog');
+		$this->load->view('signin', array(
+			'PageTitle' => 'ورود'
+		));
 	}
-
-	public function show()
+	public function auth()
 	{
-		$this->template->load('blogview');
+		echo '<pre>';
+		print_r($_POST);
+		print_r($_FILES);
+		echo '</pre>';
+
+		
 	}
 }

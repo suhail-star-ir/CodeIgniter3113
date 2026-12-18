@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Faqs extends CI_Controller {
+class Signout extends CI_Controller {
 
 	/**
 	 * Index Page for this controller.
@@ -20,6 +20,8 @@ class Faqs extends CI_Controller {
 	 */
 	public function index()
 	{
-		$this->template->load('faq');
+		$this->template->load('signout', array(
+			'PageTitle' => 'خروج'
+		));
 	}
 }

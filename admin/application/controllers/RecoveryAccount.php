@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Contact extends CI_Controller {
+class RecoveryAccount extends CI_Controller {
 
 	/**
 	 * Index Page for this controller.
@@ -20,6 +20,8 @@ class Contact extends CI_Controller {
 	 */
 	public function index()
 	{
-		$this->template->load('contact');
+		$this->template->load('recoveryaccount', array(
+			'PageTitle' => 'بازيابي حساب كاربري'
+		));
 	}
 }

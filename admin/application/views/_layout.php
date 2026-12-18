@@ -11,39 +11,29 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 		<!-- Bootstrap CSS -->
 		<link rel="stylesheet" href="<?php echo site_url('assets/css/'); ?>bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
 
+		<!-- یکتانت همسان  -->
+		<script>
+		!function(e,t,n){
+		e.yektanetAnalyticsObject=n,
+		e[n]=e[n]||function(){e[n].q.push(arguments)},
+		e[n].q=e[n].q||[];
+		var a=t.getElementsByTagName("head")[0],
+		r=new Date,
+		c="https://cdn.yektanet.ir/superscript-v2/H1D61lGI/native-persianblackrose.ir-24853/yn_pub.js?v="
+		+r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
+		s=t.createElement("link");
+		s.rel="preload",
+		s.as="script",
+		s.href=c,
+		a.appendChild(s);
+		var l=t.createElement("script");
+		l.async=!0,
+		l.src=c,
+		a.appendChild(l);
+		}(window,document,"yektanet");
+		</script>
 
-
-
-
-
-<!-- یکتانت همسان  -->
-<script>
-!function(e,t,n){
-e.yektanetAnalyticsObject=n,
-e[n]=e[n]||function(){e[n].q.push(arguments)},
-e[n].q=e[n].q||[];
-var a=t.getElementsByTagName("head")[0],
-r=new Date,
-c="https://cdn.yektanet.ir/superscript-v2/H1D61lGI/native-persianblackrose.ir-24853/yn_pub.js?v="
-+r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
-s=t.createElement("link");
-s.rel="preload",
-s.as="script",
-s.href=c,
-a.appendChild(s);
-var l=t.createElement("script");
-l.async=!0,
-l.src=c,
-a.appendChild(l);
-}(window,document,"yektanet");
-</script>
-
-
-
-
-
-
-		<title>Hello, world!</title>
+		<title>ستاره سهيل .::. <?php echo $PageTitle; ?></title>
 	</head>
 	<body>
 		<!-- Nav -->
@@ -56,23 +46,42 @@ a.appendChild(l);
 			<div class="collapse navbar-collapse" id="navbarSupportedContent">
 				<ul class="navbar-nav mr-auto">
 					<li class="nav-item active">
-						<a class="nav-link" href="<?php echo base_url(); ?>">Home <span class="sr-only">(current)</span></a>
+						<a class="nav-link" href="<?php echo base_url(); ?>">Dashboard <span class="sr-only">(current)</span></a>
 					</li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('About'); ?>">About Us</a></li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Shop'); ?>">Shop</a></li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Blog'); ?>">Articles</a></li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Faqs'); ?>">FAQ</a></li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Contact'); ?>">Contact Us</a></li>
-					<!-- <li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> Dropdown </a>
+					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Contact'); ?>">Dashboard</a></li>
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> Blog Management </a>
 						<div class="dropdown-menu">
-							<a class="dropdown-item" href="#">Action</a>
-							<a class="dropdown-item" href="#">Another action</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
 							<div class="dropdown-divider"></div>
-							<a class="dropdown-item" href="#">Something else here</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
 						</div>
 					</li>
-					<li class="nav-item">
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> User Management </a>
+						<div class="dropdown-menu">
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
+							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
+							<div class="dropdown-divider"></div>
+							<a class="dropdown-item" href="<?php echo site_url('RecoveryAccount'); ?>">Recover Account</a>
+							<a class="dropdown-item" href="<?php echo site_url('Signout'); ?>">Signout</a>
+							<a class="dropdown-item" href="<?php echo site_url('Signup'); ?>">Signup</a>
+							<a class="dropdown-item" href="<?php echo site_url('Signin'); ?>">Signin</a>
+						</div>
+					</li>
+
+
+
+
+					<!-- <li class="nav-item">
 						<a class="nav-link disabled">Disabled</a>
 					</li> -->
 				</ul>

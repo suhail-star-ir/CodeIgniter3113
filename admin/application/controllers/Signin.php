@@ -15,12 +15,12 @@ class Signin extends CI_Controller
 			array(
 			    'field' => 'inpusername',
 			    'label' => 'نام کاربری',
-			    'rules' => 'required|min_length[3]|max_length[12]'
+			    'rules' => 'required|min_length[7]|max_length[11]'
 			),
 			array(
 			    'field' => 'inppassword',
 			    'label' => 'کلمه عبور',
-			    'rules' => 'required|min_length[3]|max_length[12]'
+			    'rules' => 'required|min_length[7]|max_length[11]'
 			),
 			array(
 			    'field' => 'inprememberme',
@@ -31,10 +31,12 @@ class Signin extends CI_Controller
 		$this->load->library('form_validation');
 		if ($this->form_validation->run() == FALSE)
 		{
-		    redirect('signin');
+			$this->load->view('signin', array(
+				'PageTitle' => 'ورود'
+			));
 		} else {
-			$this->load->model('SigninModel');
-			$this->SigninModel->authlogin();
+			$this->load->model('Signin_Model');
+			$this->Signin_Model->authlogin();
 		}
 
 	}

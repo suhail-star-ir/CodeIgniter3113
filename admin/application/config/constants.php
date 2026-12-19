@@ -83,3 +83,4 @@ defined('EXIT_USER_INPUT')     OR define('EXIT_USER_INPUT', 7); // invalid user 
 defined('EXIT_DATABASE')       OR define('EXIT_DATABASE', 8); // database error
 defined('EXIT__AUTO_MIN')      OR define('EXIT__AUTO_MIN', 9); // lowest automatically-assigned error code
 defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest automatically-assigned error code
+defined('SEC_ENC_KEY')         OR define('SEC_ENC_KEY', 'SADIUFYHAIOPSUFHIWUEB4RFWIBfauwe4ifweb4iubfieurb4fav84n39qv8q3n4p9t7yq374q894tyg4g[	8293v234tgp9q734gtvp937g4t37vg4t374gtoq3vbtnopwe4tvn4'); // highest automatically-assigned error code

@@ -97,23 +97,74 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 			<div class="row">
 				<div class="col-md-12">
 					<?php
+						// echo validation_errors('');
 						echo form_open('Signin/auth');
 					?>
 						<div class="form-group">
-							<label for="inpusername">نام کاربری</label>
-							<input class="form-control" type="text" name="inpusername" id="inpusername" title="نام كاربری" alt="نام كاربری" placeholder="نام كاربری" aria-label="نام كاربري">
+							<?php
+								echo form_label('نام کاربری *', 'inpusername');
+								echo form_input(array(
+								    'type'        => 'text',
+								    'name'        => 'inpusername',
+								    'id'          => 'inpusername',
+								    'required'    => 'required',
+								    'title'       => 'نام كاربری',
+								    'alt'         => 'نام كاربری',
+								    'placeholder' => 'نام كاربری',
+								    'aria-label'  => 'نام كاربري',
+								    'class'       => 'form-control'
+								));
+
+								echo form_error('inpusername', '<div class="alert alert-danger" role="alert">', '</div>');
+							?>
 						</div>
 						<div class="form-group">
-							<label for="inppassword">کلمه عبور</label>
-							<input class="form-control" type="password" name="inppassword" id="inppassword" title="کلمه عبور" alt="کلمه عبور" placeholder="کلمه عبور" aria-label="کلمه عبور">
+							<?php
+								echo form_label('کلمه عبور *', 'inppassword');
+								echo form_password(array(
+								    'name'        => 'inppassword',
+								    'id'          => 'inppassword',
+								    'required'    => 'required',
+								    'title'       => 'کلمه عبور',
+								    'alt'         => 'کلمه عبور',
+								    'placeholder' => 'کلمه عبور',
+								    'aria-label'  => 'کلمه عبور',
+								    'class'       => 'form-control'
+								));
+
+								echo form_error('inppassword', '<div class="alert alert-danger" role="alert">', '</div>');
+							?>
 						</div>
 						<div class="form-group">
-							<label for="inprememberme">من را به خاطر بسپار</label>
-							<input class="form-control" type="checkbox" name="inprememberme" id="inprememberme" value="1" title="من را به خاطر بسپار" alt="من را به خاطر بسپار" aria-label="من را به خاطر بسپار">
+							<?php
+								echo form_label('نام کاربری', 'inprememberme');
+								echo form_checkbox(array(
+								    'name'        => 'inprememberme',
+								    'id'          => 'inprememberme',
+								    'value'       => '1',
+								    'title'       => 'من را به خاطر بسپار',
+								    'alt'         => 'من را به خاطر بسپار',
+								    'aria-label'  => 'من را به خاطر بسپار',
+								    'class'       => 'form-control'
+								));
+
+								echo form_error('inprememberme', '<div class="alert alert-danger" role="alert">', 'div>');
+							?>
 						</div>
 
-						<input class="btn btn-success btn-block" type="submit" name="inpsubmit" alt="ورود" title="ورود" value="ورود">
-					<?php echo form_close(); ?>
+					<?php
+						echo '<div>';
+							echo form_submit(array(
+							    'name'        => 'inpsubmit',
+							    'title'       => 'ورود',
+							    'alt'         => 'ورود',
+							    'value'       => 'ورود',
+							    'aria-label'  => 'ورود',
+							    'class'       => 'btn btn-success btn-block'
+							));
+						echo '</div>';
+
+					echo form_close(); ?>
 				</div>
 			</div>
 

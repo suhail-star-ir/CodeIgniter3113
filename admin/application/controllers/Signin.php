@@ -1,23 +1,8 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Signin extends CI_Controller {
-
-	/**
-	 * Index Page for this controller.
-	 *
-	 * Maps to the following URL
-	 * 		http://example.com/index.php/welcome
-	 *	- or -
-	 * 		http://example.com/index.php/welcome/index
-	 *	- or -
-	 * Since this controller is set as the default controller in
-	 * config/routes.php, it's displayed at http://example.com/
-	 *
-	 * So any other public methods not prefixed with an underscore will
-	 * map to /index.php/welcome/<method_name>
-	 * @see https://codeigniter.com/userguide3/general/urls.html
-	 */
+class Signin extends CI_Controller
+{
 	public function index()
 	{
 		$this->load->view('signin', array(
@@ -26,11 +11,31 @@ class Signin extends CI_Controller {
 	}
 	public function auth()
 	{
-		echo '<pre>';
-		print_r($_POST);
-		print_r($_FILES);
-		echo '</pre>';
+		$this->form_validation->set_rules(array(
+			array(
+			    'field' => 'inpusername',
+			    'label' => 'نام کاربری',
+			    'rules' => 'required|min_length[3]|max_length[12]'
+			),
+			array(
+			    'field' => 'inppassword',
+			    'label' => 'کلمه عبور',
+			    'rules' => 'required|min_length[3]|max_length[12]'
+			),
+			array(
+			    'field' => 'inprememberme',
+			    'label' => 'من را بخ حاطر بسپار',
+			    'rules' => 'is_natural_no_zero|exact_length[1]'
+			)
+		));
+		$this->load->library('form_validation');
+		if ($this->form_validation->run() == FALSE)
+		{
+		    redirect('signin');
+		} else {
+			$this->load->model('SigninModel');
+			$this->SigninModel->authlogin();
+		}
 
-		
 	}
 }

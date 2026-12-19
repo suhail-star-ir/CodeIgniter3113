@@ -62,7 +62,8 @@ $autoload['libraries'] = array(
 	'database',
 	'email',
 	'session',
-	'Template'
+	'Template',
+	'form_validation'
 );
 
 /*

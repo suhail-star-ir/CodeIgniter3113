@@ -15,12 +15,12 @@ class Signin extends CI_Controller
 			array(
 			    'field' => 'inpusername',
 			    'label' => 'نام کاربری',
-			    'rules' => 'required|min_length[7]|max_length[11]'
+			    'rules' => 'required'
 			),
 			array(
 			    'field' => 'inppassword',
 			    'label' => 'کلمه عبور',
-			    'rules' => 'required|min_length[7]|max_length[11]'
+			    'rules' => 'required'
 			),
 			array(
 			    'field' => 'inprememberme',

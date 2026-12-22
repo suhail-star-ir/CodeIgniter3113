@@ -10,39 +10,47 @@ class Signin_Model extends CI_Model
 
 	function authlogin()
 	{
+		$inpusername   = $this->input->post('inpusername', TRUE);
+		$inppassword   = $this->input->post('inppassword', TRUE);
+		$inprememberme = $this->input->post('inprememberme', TRUE);
 
-		echo '<pre>';
-		echo '<p>model</p>';
-		print_r($_POST);
-		print_r($_FILES);
-		echo '</pre>';
-
-
-		$this->db->select('ssusers_username', 'ssusers_password', 'ssusers_status');
-		$this->db->where('ssusers_username', $_POST['inpusername']);
-		$this->db->where('ssusers_password', $_POST['inppassword']);
-		$this->db->where('ssusers_status', 1);
-		$this->db->from('ss_users');
-		$this->db->limit(1);
-		$is = $this->db->count_all_results();
+		$user = $this->db->get_where('ss_users', array(
+			"ssusers_username" => "$inpusername",
+			"ssusers_password" => md5($inppassword),
+			"ssusers_status" => 1
+		), 1);
+		$is = $user->num_rows();
 		if($is > 0)
 		{
-			echo $is;
+			$dbuserid       = $user->row(0)->ssusers_id;
+			$dbuseravatar   = $user->row(0)->ssusers_avatar;
+			$dbuserusername = $user->row(0)->ssusers_username;
+			$dbuseremail    = $user->row(0)->ssusers_email;
+			// SESSION
 			$this->session->set_userdata(array(
-			    'sess_id'       => 'johndoe',
-			    'sess_username' => 'johndoe',
-			    'sess_email'    => 'johndoe@some-site.com',
+			    'sess_id'       => $dbuserid,
+			    'sess_username' => $dbuserusername,
+			    'sess_email'    => $dbuseremail,
+			    'sess_avatar'   => $dbuseravatar,
 			    'sess_loggedin' => TRUE
 			));
 
+			// Cookie
+			if($inprememberme === 1)
+			{
+				$login_text = $dbuserusername.'_islogin_'.$dbuserid;
+				// $cookie_value = $this->encrypt->encode($login_text, SEC_ENC_KEY);
+				$this->input->set_cookie(array(
+				    'name'     => 'ss_cookie',
+				    // 'value'    => $cookie_value,
+				    'value'    => $login_text,
+				    'expire'   => time()+60*60*24*365
+				));
+			}
 
-
-
-
-			$_POST['inprememberme'];
-			redirect('Dashboard');
+			redirect('Dashboard/index');
 		} else {
-			redirect('Signin');
+			redirect('Signin/index');
 		}
 	}
 }

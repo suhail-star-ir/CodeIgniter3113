@@ -60,10 +60,28 @@ $autoload['packages'] = array();
 */
 $autoload['libraries'] = array(
 	'database',
-	'email',
-	'session',
 	'Template',
-	'form_validation'
+	'cart',
+	// 'encrypt',
+	'encryption',
+	'upload',
+	'ftp',
+	'image_lib',
+	// 'javascript/jquery',
+	'calendar',
+	'email',
+	'form_validation',
+	// 'migration',
+	'pagination',
+	'parser',
+	'table',
+	'trackback',
+	'typography',
+	'unit_test',
+	'user_agent',
+	// 'xmlrpcs',
+	'xmlrpc',
+	'zip'
 );
 
 /*
@@ -98,7 +116,8 @@ $autoload['drivers'] = array();
 $autoload['helper'] = array(
 	'url',
 	'file',
-	'form'
+	'form',
+	'cookie'
 );
 
 /*

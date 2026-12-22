@@ -1,5 +1,6 @@
 <div class="col-md-12">
 	<h1>Hello, world!</h1>
+	<p><?php echo $this->sc_userid; ?></p>
 	<h1>Welcome to CodeIgniter!</h1>
 	<p>The page you are looking at is being generated dynamically by CodeIgniter.</p>
 

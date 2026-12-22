@@ -45,38 +45,54 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 			<div class="collapse navbar-collapse" id="navbarSupportedContent">
 				<ul class="navbar-nav mr-auto">
-					<li class="nav-item active">
-						<a class="nav-link" href="<?php echo base_url(); ?>">Dashboard <span class="sr-only">(current)</span></a>
-					</li>
-					<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Contact'); ?>">Dashboard</a></li>
-					<li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> Blog Management </a>
-						<div class="dropdown-menu">
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
-							<div class="dropdown-divider"></div>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
-						</div>
-					</li>
-					<li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> User Management </a>
-						<div class="dropdown-menu">
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
-							<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
-							<div class="dropdown-divider"></div>
-							<a class="dropdown-item" href="<?php echo site_url('RecoveryAccount'); ?>">Recover Account</a>
-							<a class="dropdown-item" href="<?php echo site_url('Signout'); ?>">Signout</a>
-							<a class="dropdown-item" href="<?php echo site_url('Signup'); ?>">Signup</a>
-							<a class="dropdown-item" href="<?php echo site_url('Signin'); ?>">Signin</a>
-						</div>
-					</li>
+					<?php
+						if(!empty($this->sc_userid)){
+					?>
+						<li class="nav-item active">
+							<a class="nav-link" href="<?php echo base_url(); ?>">Dashboard <span class="sr-only">(current)</span></a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="<?php echo site_url('Contact'); ?>">Contact Us</a></li>
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> Blog Management </a>
+							<div class="dropdown-menu">
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
+							</div>
+						</li>
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false"> User Management </a>
+							<div class="dropdown-menu">
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
+								<a class="dropdown-item" href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="<?php echo site_url('Signout'); ?>">Signout</a>
+							</div>
+						</li>
+					<?php
+						} else {
+					?>
+						<li class="nav-item ">
+							<a class="nav-link" href="<?php echo site_url('Signin'); ?>">Signin <span class="sr-only">(current)</span></a>
+						</li>
+						<li class="nav-item ">
+							<a class="nav-link" href="<?php echo site_url('Signup'); ?>">Signup <span class="sr-only">(current)</span></a>
+						</li>
+						<li class="nav-item ">
+							<a class="nav-link" href="<?php echo site_url('RecoveryAccount'); ?>">Recover Account <span class="sr-only">(current)</span></a>
+						</li>
+					<?php
+						}
+					?>
+					
 
 
 
@@ -85,10 +101,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 						<a class="nav-link disabled">Disabled</a>
 					</li> -->
 				</ul>
-				<form class="form-inline my-2 my-lg-0">
-					<input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-					<button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-				</form>
 			</div>
 		</nav>
 

@@ -15,7 +15,7 @@ class Blog_Model extends CI_Model
 	// {
 	// 	return $result;
 	// }
-	// // Read
+	// Read
 	function BlogReadAll()
 	{
 		return $this->db->get('articles')->result_array();
@@ -24,10 +24,10 @@ class Blog_Model extends CI_Model
 	// {
 	// 	return $result;
 	// }
-	// function BlogReadById()
-	// {
-	// 	return $result;
-	// }
+	function BlogReadById($conditaion)
+	{
+		return $this->db->get_where('', $conditaion, 1)->result_array();
+	}
 	// // Update
 	// function BlogUpdate()
 	// {

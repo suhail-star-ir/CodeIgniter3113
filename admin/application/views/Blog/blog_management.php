@@ -9,13 +9,13 @@
 				<thead>
 					<tr>
 						<th>#</th>
-						<th>ssarticles_cover</th>
-						<th>ssarticles_title</th>
-						<th>ssarticles_details</th>
-						<th>ssarticles_categoryid</th>
-						<th>ssarticles_userid</th>
-						<th>ssarticles_status</th>
-						<th>ssarticles_registertime</th>
+						<th>cover</th>
+						<th>title</th>
+						<th>details</th>
+						<th>categoryid</th>
+						<th>userid</th>
+						<th>status</th>
+						<th>registertime</th>
 						<th>View</th>
 						<th>Edit</th>
 						<th>Delete</th>
@@ -25,37 +25,74 @@
 					<?php
 						foreach($AllBlogs as $key => $value)
 						{
-					?>			
-						<tr>
-							<th scope="row"><?php echo $value['ssarticles_id']; ?></th>
-							<td><?php echo $value['ssarticles_cover']; ?></td>
-							<td><?php echo $value['ssarticles_title']; ?></td>
-							<td><?php echo $value['ssarticles_details']; ?></td>
-							<tr><?php echo $value['ssarticles_categoryid']; ?></tr>
-							<tr><?php echo $value['ssarticles_userid']; ?></tr>
-							<tr><?php echo $value['ssarticles_status']; ?></tr>
-							<tr><?php echo $value['ssarticles_registertime']; ?></tr>
-							<tr>View</tr>
-							<tr>Edit</tr>
-							<tr>Delete</tr>
-						</tr>
-					<?php
-						}
+							// status icon
+							if($value['ssarticles_status'] === 0)
+							{
+								$status_icon = '
+									<a href="" class="btn btn-danger btn-block">
+										<i class="fa fa-remove"></i>
+									</a>
+								';
+							} else {
+								$status_icon = '
+									<a href="" class="btn btn-success btn-block">
+										<i class="fa fa-check"></i>
+									</a>
+								';
+							}
+
+							// auth name
+							$resgetbyid = $this->asdasd_Model->UserReadById($value['ssarticles_userid']);
+
+							// category name
+							$resgetbyid = $this->asdasd_Model->CategoryReadById($value['ssarticles_categoryid']);
 					?>
+						<tr>
+							<td scope="row"><?php echo $value['ssarticles_id']; ?></td>
+							<td>
+								<picture>
+									<source srcset="<?php echo $value['ssarticles_cover']; ?>" type="image/svg+xml">
+									<img src="<?php echo $value['ssarticles_cover']; ?>" class="img img-fluid img-thumbnail" alt="<?php echo $value['ssarticles_title']; ?>" title="<?php echo $value['ssarticles_title']; ?>">
+								</picture>
+							</td>
+							<td><?php echo $value['ssarticles_title']; ?></td>
+							<td><?php echo mb_substr(strip_tags($value['ssarticles_details']), 0, 111); ?></td>
+							<td><?php echo ; ?></td>
+							<td><?php echo ; ?></td>
+							<td><?php echo $status_icon; ?></td>
+							<td><?php echo date('Y-m-d', $value['ssarticles_registertime']); ?></td>
+							<td>
+								<a href="" class="btn btn-info btn-block">
+									<i class="fa fa-eye"></i>
+									<i class="fa fa-eye-slash"></i>
+								</a>
+							</td>
+							<td>
+								<a href="" class="btn btn-warning btn-block">
+									<i class="fa fa-pencil"></i>
+								</a>
+							</td>
+							<td>
+								<a href="" class="btn btn-danger btn-block">
+									<i class="fa fa-trash-o"></i>
+								</a>
+							</td>
+						</tr>
+					<?php } ?>
 				</tbody>
 				<tfoot>
 					<tr>
-						<th>#</th>
-						<th>ssarticles_cover</th>
-						<th>ssarticles_title</th>
-						<th>ssarticles_details</th>
-						<th>ssarticles_categoryid</th>
-						<th>ssarticles_userid</th>
-						<th>ssarticles_status</th>
-						<th>ssarticles_registertime</th>
-						<th>View</th>
-						<th>Edit</th>
-						<th>Delete</th>
+						<td>#</td>
+						<td>cover</td>
+						<td>title</td>
+						<td>details</td>
+						<td>categoryid</td>
+						<td>userid</td>
+						<td>status</td>
+						<td>registertime</td>
+						<td>View</td>
+						<td>Edit</td>
+						<td>Delete</td>
 					</tr>
 				</tfoot>
 			</table>

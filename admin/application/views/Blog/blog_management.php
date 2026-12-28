@@ -4,25 +4,61 @@
 </div>
 <div class="col-md-9">
 	<div class="row">
-		<div class="col-md-6">
-			<div class="card">
-				<img src="<?php echo site_url('assets/img/1.png'); ?>" class="card-img-top" alt="...">
-				<div class="card-body">
-					<h5 class="card-title">Card title</h5>
-					<p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-					<a href="<?php echo site_url('Blog/show'); ?>" class="btn btn-primary">Go somewhere</a>
-				</div>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<div class="card">
-				<img src="<?php echo site_url('assets/img/1.png'); ?>" class="card-img-top" alt="...">
-				<div class="card-body">
-					<h5 class="card-title">Card title</h5>
-					<p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-					<a href="<?php echo site_url('Blog/show'); ?>" class="btn btn-primary">Go somewhere</a>
-				</div>
-			</div>
+		<div class="col-md-12">
+			<table class="table table-striped table-responsive">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>ssarticles_cover</th>
+						<th>ssarticles_title</th>
+						<th>ssarticles_details</th>
+						<th>ssarticles_categoryid</th>
+						<th>ssarticles_userid</th>
+						<th>ssarticles_status</th>
+						<th>ssarticles_registertime</th>
+						<th>View</th>
+						<th>Edit</th>
+						<th>Delete</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+						foreach($AllBlogs as $key => $value)
+						{
+					?>			
+						<tr>
+							<th scope="row"><?php echo $value['ssarticles_id']; ?></th>
+							<td><?php echo $value['ssarticles_cover']; ?></td>
+							<td><?php echo $value['ssarticles_title']; ?></td>
+							<td><?php echo $value['ssarticles_details']; ?></td>
+							<tr><?php echo $value['ssarticles_categoryid']; ?></tr>
+							<tr><?php echo $value['ssarticles_userid']; ?></tr>
+							<tr><?php echo $value['ssarticles_status']; ?></tr>
+							<tr><?php echo $value['ssarticles_registertime']; ?></tr>
+							<tr>View</tr>
+							<tr>Edit</tr>
+							<tr>Delete</tr>
+						</tr>
+					<?php
+						}
+					?>
+				</tbody>
+				<tfoot>
+					<tr>
+						<th>#</th>
+						<th>ssarticles_cover</th>
+						<th>ssarticles_title</th>
+						<th>ssarticles_details</th>
+						<th>ssarticles_categoryid</th>
+						<th>ssarticles_userid</th>
+						<th>ssarticles_status</th>
+						<th>ssarticles_registertime</th>
+						<th>View</th>
+						<th>Edit</th>
+						<th>Delete</th>
+					</tr>
+				</tfoot>
+			</table>
 		</div>
 	</div>
 </div>

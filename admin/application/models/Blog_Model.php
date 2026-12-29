@@ -26,7 +26,7 @@ class Blog_Model extends CI_Model
 	// }
 	function BlogReadById($conditaion)
 	{
-		return $this->db->get_where('', $conditaion, 1)->result_array();
+		return $this->db->get_where('articles', $conditaion, 1)->result_array();
 	}
 	// // Update
 	// function BlogUpdate()

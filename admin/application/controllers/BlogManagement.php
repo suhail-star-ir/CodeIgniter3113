@@ -7,8 +7,8 @@ class BlogManagement extends MY_Controller
 	{
 		parent::__construct();
 		$this->load->model('Blog_Model');
-		$this->load->model('Blog_Model');
-		$this->load->model('Blog_Model');
+		$this->load->model('User_Model');
+		$this->load->model('Category_Model');
 	}
 
 	public function index()

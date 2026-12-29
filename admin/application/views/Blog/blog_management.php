@@ -42,10 +42,22 @@
 							}
 
 							// auth name
-							$resgetbyid = $this->asdasd_Model->UserReadById($value['ssarticles_userid']);
+							$userinfo = $this->User_Model->UserReadById($value['ssarticles_userid'])[0];
+							if(!empty($userinfo['ssusers_username']))
+							{
+								$userdata = $userinfo['ssusers_username'];
+							} else {
+								$userdata = 'کاربری  ای وجود ندارد';
+							}
 
 							// category name
-							$resgetbyid = $this->asdasd_Model->CategoryReadById($value['ssarticles_categoryid']);
+							$categoryinfo = $this->Category_Model->CategoryReadById($value['ssarticles_categoryid'])[0];
+							if(!empty($categoryinfo['sscategories_title']))
+							{
+								$catdata = $categoryinfo['sscategories_title'];
+							} else {
+								$catdata = 'دسته ای وجود ندارد';
+							}
 					?>
 						<tr>
 							<td scope="row"><?php echo $value['ssarticles_id']; ?></td>
@@ -57,14 +69,13 @@
 							</td>
 							<td><?php echo $value['ssarticles_title']; ?></td>
 							<td><?php echo mb_substr(strip_tags($value['ssarticles_details']), 0, 111); ?></td>
-							<td><?php echo ; ?></td>
-							<td><?php echo ; ?></td>
+							<td><?php echo $userdata; ?></td>
+							<td><?php echo $catdata; ?></td>
 							<td><?php echo $status_icon; ?></td>
 							<td><?php echo date('Y-m-d', $value['ssarticles_registertime']); ?></td>
 							<td>
 								<a href="" class="btn btn-info btn-block">
 									<i class="fa fa-eye"></i>
-									<i class="fa fa-eye-slash"></i>
 								</a>
 							</td>
 							<td>

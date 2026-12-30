@@ -19,12 +19,43 @@ class BlogManagement extends MY_Controller
 		));
 	}
 
-	// public function NewBlog()
-	// {
-	// 	$this->template->load('Blog/blog_new', array(
-	// 		'PageTitle' => 'مطلب جديد'
-	// 	));
-	// }
+	public function NewBlog()
+	{
+		$this->template->load('Blog/blog_new', array(
+			'PageTitle' => 'مطلب جديد'
+		));
+	}
+
+	public function AuthForm()
+	{
+		$this->form_validation->set_rules(array(
+			array(
+				'field' => 'inptitle',
+				'label' => 'موضوع',
+				'rules' => 'required'
+			),
+			array(
+				'field' => 'inpcategory',
+				'label' => 'دسنه بندی',
+				'rules' => 'required',
+			),
+			array(
+				'field' => 'inpdetail',
+				'label' => 'متن کامل',
+				'rules' => 'required'
+			)
+		));
+		if ($this->form_validation->run() == FALSE)
+		{
+			// $this->load->view('myform');
+			redirect('BlogManagement/NewBlog');
+		} else {
+			echo '<pre>';
+			print_r($_POST);
+			print_r($_FILES);
+			echo '</pre>';
+		}
+	}
 
 	// public function EditBlog($id)
 	// {

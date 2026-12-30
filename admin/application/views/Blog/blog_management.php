@@ -1,8 +1,77 @@
 <div class="col-md-3">
 	<!-- تبلغات یکتانت  -->
+	<?php if(!empty($this->sc_userid)){ ?>
+		<ul>
+			<li>
+				<a href="<?php echo base_url(); ?>">Dashboard</a>
+			</li>
+			<li >
+				<a href="<?php echo site_url('Contact'); ?>">Contact Us</a>
+			</li>
+			<div class="dropdown-divider"></div>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/index'); ?>">All Blogs</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/NewBlog'); ?>">New Blog</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/EditBlog'); ?>">Edit Blog</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/ViewBlog'); ?>">View Blog</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/DeleteBlog'); ?>">Delete Blog</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('BlogManagement/ChangeStatus'); ?>">Change Status Blog</a>
+			</li>
+			
+			<div class="dropdown-divider"></div>
+			<li>
+				<a href="<?php echo site_url('UserManagement/index'); ?>">All User</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('UserManagement/NewBlog'); ?>">New User</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('UserManagement/EditBlog'); ?>">Edit User</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('UserManagement/ViewBlog'); ?>">View User</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('UserManagement/DeleteBlog'); ?>">Delete User</a>
+			</li>
+			<li>
+				<a href="<?php echo site_url('UserManagement/ChangeStatus'); ?>">Change Status User</a>
+			</li>
+			<div class="dropdown-divider"></div>
+			<li>
+				<a href="<?php echo site_url('Signout'); ?>">Signout</a>
+			</li>
+		</ul>
+	<?php } ?>
 	<div id="pos-article-display-105495"></div>
 </div>
 <div class="col-md-9">
+	<div class="row">
+		<div class="col-md-12">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Dashboard</a></li>
+					<li class="breadcrumb-item"><a href="<?php echo site_url('BlogManagement/index'); ?>">Blogs</a></li>
+					<li class="breadcrumb-item active" aria-current="page">Blog Management</li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<a href="<?php echo site_url('BlogManagement/NewBlog'); ?>" class="btn btn-success">مطلب جدید</a>
+		</div>
+	</div>
 	<div class="row">
 		<div class="col-md-12">
 			<table class="table table-striped table-responsive">
